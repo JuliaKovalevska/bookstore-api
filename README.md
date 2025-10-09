@@ -211,16 +211,12 @@ Admins can manage (create, update, delete) books, authors, and publishers.
 **Description: Get details of an author and their books.**
 **Response 200 OK:**
 ```json
-{
+[
+  {
   "id": 1,
-  "name": "F. Scott Fitzgerald",
-  "books": [
-    {
-      "id": 1,
-      "title": "The Great Gatsby"
-    }
-  ]
-}
+  "name": "F. Scott Fitzgerald"
+  }
+]
 ```
 **Response 404 Not Found:**
 ```json
@@ -267,18 +263,16 @@ Admins can manage (create, update, delete) books, authors, and publishers.
 **Response 200 OK:**
 ```json
 {
+  {
   "items": [
     {
       "id": 1,
-      "book": {
-        "id": 2,
-        "title": "1984",
-        "price": 8.99
-      },
+      "book_id": 2,
       "quantity": 2
     }
   ],
   "total": 17.98
+}
 }
 ```
 ### POST /cart/items
@@ -374,16 +368,13 @@ Admins can manage (create, update, delete) books, authors, and publishers.
   "total": 19.99,
   "created_at": "2025-09-25",
   "items": [
-    {
-      "id": 1,
-      "book": {
-        "id": 2,
-        "title": "1984",
-        "price": 8.99
-      },
-      "quantity": 2
-    }
-  ]
+  {
+    "id": 1,
+    "book_id": 2,
+    "quantity": 2
+  }
+]
+  
 }
 ```
 **Response 404 Not Found:**
