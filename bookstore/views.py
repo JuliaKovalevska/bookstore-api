@@ -5,8 +5,11 @@ from django.http import Http404
 from .models import Book, Author, Publisher
 from .serializers import BookSerializer, AuthorSerializer, PublisherSerializer
 from django.db.models import ProtectedError
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
 
 class AuthorList(APIView):
+    permission_classes = [IsAuthenticatedOrReadOnly]
+
     def get(self, request):
         authors = Author.objects.all()
         serializer = AuthorSerializer(authors, many=True)
@@ -20,6 +23,8 @@ class AuthorList(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class AuthorDetail(APIView):
+    permission_classes = [IsAuthenticatedOrReadOnly]
+
     def get_object(self, pk):
         try:
             return Author.objects.get(pk=pk)
@@ -48,6 +53,8 @@ class AuthorDetail(APIView):
             return Response({"error": "This author cannot be deleted because he has books."}, status=status.HTTP_400_BAD_REQUEST)
 
 class PublisherList(APIView):
+    permission_classes = [IsAuthenticatedOrReadOnly]
+
     def get(self, request):
         publishers = Publisher.objects.all()
         serializer = PublisherSerializer(publishers, many=True)
@@ -61,6 +68,8 @@ class PublisherList(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class PublisherDetail(APIView):
+    permission_classes = [IsAuthenticatedOrReadOnly]
+
     def get_object(self, pk):
         try:
             return Publisher.objects.get(pk=pk)
@@ -89,6 +98,8 @@ class PublisherDetail(APIView):
             return Response({"error": "This publisher cannot be deleted because it has books."}, status=status.HTTP_400_BAD_REQUEST)
 
 class BookList(APIView):
+    permission_classes = [IsAuthenticatedOrReadOnly]
+
     def get(self, request):
         books = Book.objects.all()
         serializer = BookSerializer(books, many=True)
@@ -102,6 +113,8 @@ class BookList(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class BookDetail(APIView):
+    permission_classes = [IsAuthenticatedOrReadOnly]
+
     def get_object(self, pk):
         try:
             return Book.objects.get(pk=pk)
