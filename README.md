@@ -383,6 +383,53 @@ Admins can manage (create, update, delete) books, authors, and publishers.
   "error": "Order not found"
 }
 ```
+# Authentication Endpoints
+Register a new user
+Endpoint: POST /api/auth/register/
+
+Description: Creates a new user account.
+
+**Request Body:**
+```json
+{
+  "username": "newuser",
+  "email": "user@example.com",
+  "password": "password",
+  "password2": "reply password",
+  "first_name": "Juli",
+  "last_name": "Kovalevska"
+}
+```
+**Success Response (201 Created): User details.**
+**Error Response (400 Bad Request): Validation errors.**
+
+**Login and obtain JWT tokens**
+**Endpoint: `POST /api/token/`**
+Description: Authenticates a user and returns access/refresh tokens.
+
+**Request Body:**
+```json
+{
+  "username": "newuser",
+  "password": "password"
+}
+```
+**Success Response (200 OK): {"refresh": "...", "access": "..."}**
+
+**Error Response (401 Unauthorized): Invalid credentials.**
+
+## Running Tests
+**To run the tests for this project:**
+
+**Activate the virtual environment: `source .venv/bin/activate`**
+
+**Run the tests: `python3 manage.py test`**
+
+## To run tests and generate a coverage report:
+`coverage run manage.py test
+coverage report`
+
+
 ## Database Schema
 
 The database schema should include the following tables:

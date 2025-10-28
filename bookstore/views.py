@@ -1,3 +1,4 @@
+import logging
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
@@ -6,6 +7,8 @@ from .models import Book, Author, Publisher
 from .serializers import BookSerializer, AuthorSerializer, PublisherSerializer
 from django.db.models import ProtectedError
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
+
+logger = logging.getLogger(__name__)
 
 class AuthorList(APIView):
     permission_classes = [IsAuthenticatedOrReadOnly]
